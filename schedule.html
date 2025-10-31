@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule - 2026 Hong Kong Workshop</title>
+
+  <style>
+  /* === 全局重置 === */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    line-height: 1.6;
+  }
+
+  /* === 遮罩层=== */
+  .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3); 
+    display: none; 
+  }
+
+  /* === 导航栏 === */
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: white; padding: 10px 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative; z-index: 1000;
+  }
+  .header img { max-height: 50px; }
+  .nav { display: flex; gap: 15px; }
+  .nav a {
+    color: black; text-decoration: none; font-weight: bold; font-size: 16px;
+  }
+  .nav a:hover { text-decoration: underline; }
+  .nav a:last-child { margin-right: 0; }
+  .menu-toggle {
+    display: none; font-size: 30px; cursor: pointer; position: absolute; right: 20px;
+  }
+
+  /* === 移动端导航 === */
+  @media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: white; flex-direction: column; align-items: center;
+      justify-content: center; display: none; z-index: 9999;
+    }
+    .nav.active { display: flex; }
+    .nav a { padding: 15px; font-size: 18px; width: 100%; text-align: center; }
+  }
+
+  /* === 标题 === */
+  .workshop-title {
+    text-align: center; margin: 20px 0; font-size: 24px; font-weight: bold;
+  }
+  .workshop-subtitle {
+    text-align: center; margin-bottom: 30px; color: #666; font-size: 16px;
+  }
+
+  /* === 表格容器 === */
+  .table-container {
+    overflow-x: auto; margin: 20px auto; padding: 0 10px;
+  }
+  table {
+    width: 100%; max-width: 1000px; margin: 0 auto;
+    border-collapse: collapse; background: white;
+    border: 1px solid #000; font-size: 14px;
+  }
+  th, td {
+    border: 1px solid #000; padding: 10px; text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f4f4f4; font-weight: bold; font-size: 16px;
+  }
+
+  .day-header {
+    background: #0066cc; color: white; font-weight: bold; font-size: 18px;
+  }
+  .session-title {
+    background: #e6f0ff; color: #0066cc; font-weight: bold; font-style: italic;
+    text-align: left; padding: 15px;
+  }
+
+  .coffee-break,
+  .lunch,
+  .banquet,
+  .dinner,
+  .roundtable,
+  .opening,
+  .closing,
+  .poster {
+    background: white; 
+    color: black;      
+    font-weight: normal; 
+  }
+
+  .opening, .closing {
+    font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+    th, td { font-size: 12px; padding: 8px; }
+    table { min-width: 800px; }
+    .workshop-title { font-size: 20px; }
+  }
+
+  /* === 页脚 === */
+  .footer {
+    background: black; color: white; text-align: center;
+    padding: 15px 0; font-size: 14px; margin-top: 50px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- 遮罩层 -->
+  <div class="overlay"></div>
+
+  <!-- 导航 -->
+  <header class="header">
+    <img src="images/cuhk_logo.jpg" alt="CUHK Logo">
+    <nav class="nav" id="menu">
+      <a href="index.html">Home</a>
+      <a href="speakers.html">Speakers & Organizers</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="location.html">Location</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1GT_UKnVaUgQhsULBk42HbuhaHt8UR1M8gXMLqLGAePzvw/viewform?embedded=true">Registration</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">Menu</div>
+  </header>
+
+  <!-- 工作坊标题 -->
+  <div class="workshop-title">
+    2026 Hong Kong Workshop on Topology in Quantum Materials
+  </div>
+  <div class="workshop-subtitle">
+    April 21-24, 2026<br>
+    Chinese University of Hong Kong, Shatin, N.T., Hong Kong
+  </div>
+
+  <!-- 主内容 -->
+  <main class="table-container">
+    <table aria-label="Workshop Schedule">
+      <thead>
+        <tr><th colspan="16">Tentative Program Rundown</th></tr>
+      </thead>
+      <tbody>
+        <!-- April 21 -->
+        <tr><td colspan="16" class="day-header">April 21</td></tr>
+        <tr><td colspan="16" class="opening">09:00 – 09:10 Opening</td></tr>
+        
+        <tr><td colspan="16" class="session-title">Session: Low-dimensional Magnetic Textures</td></tr>
+        <tr><td colspan="4">09:10 – 10:40</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">10:40 – 11:00</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">11:00 – 12:00</td><td colspan="12">2 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="lunch">12:00 – 13:30</td><td colspan="12" class="lunch">Lunch</td></tr>
+        
+        <tr><td colspan="16" class="session-title">Session: Skyrmions in Centrosymmetric Materials</td></tr>
+        <tr><td colspan="4">13:30 – 15:00</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">15:00 – 15:30</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">15:30 – 16:00</td><td colspan="12" class="poster">Poster flash talk</td></tr>
+        <tr><td colspan="4">16:00 – 17:30</td><td colspan="12" class="poster">Poster session</td></tr>
+        <tr><td colspan="4" class="banquet">18:00 – 20:00</td><td colspan="12" class="banquet">Banquet</td></tr>
+
+        <!-- April 22 -->
+        <tr><td colspan="16" class="day-header">April 22</td></tr>
+        <tr><td colspan="16" class="session-title">Session: Magnetic Hopfions</td></tr>
+        <tr><td colspan="4">09:00 – 10:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">10:30 – 11:00</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">11:00 – 12:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="lunch">12:30 – 14:00</td><td colspan="12" class="lunch">Lunch</td></tr>
+        
+        <tr><td colspan="16" class="session-title">Session: Unconventional Magnetism</td></tr>
+        <tr><td colspan="4">14:00 – 15:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">15:30 – 16:00</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">16:00 – 17:30</td><td colspan="12" class="roundtable">Roundtable discussion</td></tr>
+        <tr><td colspan="4" class="dinner">18:00 – 19:30</td><td colspan="12" class="dinner">Dinner</td></tr>
+
+        <!-- April 23 -->
+        <tr><td colspan="16" class="day-header">April 23</td></tr>
+        <tr><td colspan="16" class="session-title">Session: Topological Superconductivity: Intrinsic</td></tr>
+        <tr><td colspan="4">09:00 – 10:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">10:30 – 11:00</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">11:00 – 12:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="lunch">12:30 – 14:00</td><td colspan="12" class="lunch">Lunch</td></tr>
+        
+        <tr><td colspan="16" class="session-title">Session: Heterostructures and Topological Josephson Junctions</td></tr>
+        <tr><td colspan="4">14:00 – 15:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">15:30 – 16:00</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">16:00 – 17:30</td><td colspan="12" class="roundtable">Roundtable discussion</td></tr>
+        <tr><td colspan="4" class="dinner">18:00 – 19:30</td><td colspan="12" class="dinner">Dinner</td></tr>
+
+        <!-- April 24 -->
+        <tr><td colspan="16" class="day-header">April 24</td></tr>
+        <tr><td colspan="16" class="session-title">Session: Superconducting van der Waals Materials</td></tr>
+        <tr><td colspan="4">09:00 – 10:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">10:30 – 10:45</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">10:45 – 12:15</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="lunch">12:15 – 14:00</td><td colspan="12" class="lunch">Lunch</td></tr>
+        
+        <tr><td colspan="16" class="session-title">Session: Topological superconductivity and unconventional pairing</td></tr>
+        <tr><td colspan="4">14:00 – 15:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="4" class="coffee-break">15:30 – 16:00</td><td colspan="12" class="coffee-break">Coffee break</td></tr>
+        <tr><td colspan="4">16:00 – 17:30</td><td colspan="12">3 invited presentations (25 min + 5 min Q&A each)</td></tr>
+        <tr><td colspan="16" class="closing">17:30 – 17:40 Closing</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>Copyright © 2026, CUHK Physics Department</p>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="script.js" defer></script>
+</body>
+</html>

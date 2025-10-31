@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Location</title>
+  <style>
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3); 
+  display: none;
+}
+
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 28px;
+  }
+
+  body {
+    padding: 10px;
+  }
+}
+
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  body {
+    padding: 5px;
+  }
+}
+
+
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .header img {
+      max-height: 50px;
+    }
+    .nav {
+      display: flex;
+      gap: 20px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 10px 20px;
+    color: rgb(0, 0, 0);
+}
+
+
+.header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+
+.header .nav {
+    display: flex;
+    gap: 20px;
+}
+
+.header .nav a {
+    color: rgb(0, 0, 0);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.header .nav a:hover {
+    text-decoration: underline;
+}
+
+
+.menu-toggle {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+
+@media (max-width: 768px) {
+    .header .nav {
+        display: none; 
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        background-color: #ffffff;
+        position:absolute;
+        position:fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+    }
+
+    .header .nav a {
+        padding: 10px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .header .nav.active {
+        display: flex;
+    }
+
+
+    .menu-toggle {
+        display: block;
+    }
+}
+
+
+.location-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+.location-description {
+  margin-bottom: 30px;
+  padding: 10px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  text-align:center;
+}
+
+.location-description h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.location-description p1 {
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+  font-weight: bolder;
+}
+.location-description p2 {
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+figcaption {
+      font-size: 16px;
+      color: #555;
+      margin-top: 10px;
+    }
+
+
+.location-map-image {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.location-map-image .map-image {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 8px;
+}
+
+
+.google-map {
+  text-align: center;
+}
+
+.google-map iframe {
+  width: 100%;
+  max-width: 800px;
+  height: 450px;
+  border-radius: 8px;
+}
+
+.transport-guide {
+  background-color: #f4f8fb;
+  padding: 20px;
+  border-radius: 10px;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.transport-guide h2 {
+  font-size: 22px;
+  margin-left: 30px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.transport-guide h3 {
+  font-size: 19px;
+  margin-left: 30px;
+  color: #34495e;
+  margin-top: 20px;
+}
+
+.transport-guide p {
+  margin: 10px 0;
+  padding-left:30px;
+}
+
+    .content {
+      min-height: 600px;
+      margin-top: 100px;
+      padding: 20px;
+      text-align: center;
+    }
+    .footer {
+    background-color: black;
+    color: white;  
+    text-align: center; 
+    padding: 10px 0; 
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    font-size: 14px;
+}
+  </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+
+  <div class="header">
+    <img src="images/cuhk_logo.jpg" alt="University Logo" style="max-height: 50px;">
+    <div class="nav" id="menu">
+      <a href="index.html">Home</a>
+      <a href="speakers.html">Speakers & Organizers</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="location.html">Location</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSec1GT_UKnVaUgQhsULBk42HbuhaHt8UR1M8gXMLqLGAePzvw/viewform?embedded=true">Registration</a>
+      <a href="contact.html">Contact us</a>
+    </div>
+
+     <div class="menu-toggle" id="menu-toggle">
+      ☰
+    </div>
+  </div>
+
+  <div class="location-container">
+
+    <div class="location-description">
+      <h2>Location</h2>
+      <p1>Cheng Yu Tung Building,</p1><br>
+      <p2>The Chinese University of Hong Kong, Shatin, N.T., Hong Kong</p2>
+    </div>
+
+
+    <div class="location-map-image">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/77/CUHK_Cheng_Yu_Tung_Building_2010.jpg" alt="View of YIA" class="map-image">
+      <figcaption>View of Cheng Yu Tung Building</figcaption>
+      <figcaption>(by Wikipedia user -Wpcpey)</figcaption>
+    </div>
+
+    <div class="location-map-image">
+      <img src="images/campus-map.jpg" alt="CUHK Campus Map" class="map-image">
+    </div>
+
+
+    <div class="google-map">
+      <h3>Google Map</h3>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d8320.02093064164!2d114.20646576081471!3d22.41524212898394!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34040620c2f0273b%3A0x908bdf177aa469b3!2sCheng%20Yu%20Tung%20Building!5e0!3m2!1sen!2shk!4v1761817960226!5m2!1sen!2shk"
+        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <div class="transport-guide">
+    <h2>Transportation Guide to CUHK</h2>
+  
+    <h3>From Hong Kong International Airport to CUHK:</h3>
+    <p>
+      <strong>By Taxi:</strong><br>
+      Take a <strong>green taxi</strong> (New Territories taxi). The ride takes about <strong>35–45 minutes</strong>, costing approximately <strong>HKD 300</strong>.
+    </p>
+    <p>
+      <strong>By MTR:</strong><br>
+      1. Take the <strong>Airport Express</strong> to <strong>Tsing Yi Station</strong>.<br>
+      2. Transfer to the <strong>Tung Chung Line</strong> and go to <strong>Nam Cheong Station</strong>.<br>
+      3. At Nam Cheong, transfer to the <strong>Tuen Ma Line</strong> and ride to <strong>Hung Hom Station</strong>.<br>
+      4. Transfer to the <strong>East Rail Line</strong> towards <strong>Lo Wu / Lok Ma Chau</strong>.<br>
+      5. Get off at <strong>University Station</strong>.<br>
+    </p>
+  
+    <h3>From Hong Kong West Kowloon High-Speed Rail Station to CUHK:</h3>
+    <p>
+      <strong>By Taxi:</strong><br>
+      Take a <strong>red taxi</strong> (urban) or <strong>green taxi</strong> (New Territories). The ride costs approximately <strong>HKD 120–160</strong>.
+    </p>
+    <p>
+      <strong>By MTR:</strong><br>
+      1. Walk to <strong>Austin Station</strong> (direct connection from West Kowloon Station).<br>
+      2. Take the <strong>Tuen Ma Line</strong> to <strong>Hung Hom Station</strong>.<br>
+      3. Transfer to the <strong>East Rail Line</strong> towards <strong>Lo Wu / Lok Ma Chau</strong>.<br>
+      4. Get off at <strong>University Station</strong>.<br>
+    </p>
+  </div>
+
+  <footer class="footer">
+    <p>Copyright © 2025, CUHK Physics Department</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
